@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="color-scheme" content="light only">
+<meta name="format-detection" content="telephone=no">
+<title>Onde Você Travou</title>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1021570017037883');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1021570017037883&ev=PageView&noscript=1"/></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light only;
+  --paper:#F7F6F2; --sand:#EBE8E1; --ink:#111412; --gray:#4A4F4C; --gray-l:#8C918B;
+  --taupe:#9A8C73; --terra:#213629; --accent2:#B85B35; --dark:#121413;
+  --hair:rgba(17,20,18,.15); --hair-light:rgba(247,246,242,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+html{background:var(--paper)}
+::selection{background:var(--accent2);color:var(--paper)}
+body{
+  font-family:'Hanken Grotesk',system-ui,sans-serif;
+  background:var(--paper);color:var(--gray);
+  font-size:18px;line-height:1.6;font-weight:400;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;
+  font-variant-numeric:oldstyle-nums;
+}
+.eyebrow{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--taupe);font-weight:600}
+.folio{font-family:'Fraunces',serif;font-style:italic;color:var(--taupe)}
+h1,h2,.display{font-family:'Fraunces',serif;font-optical-sizing:auto;color:var(--ink)}
+em{font-style:italic}
+.stage{max-width:600px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;position:relative}
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--accent2);color:var(--paper);border:1px solid var(--accent2);
+  text-decoration:none;font-family:'Hanken Grotesk',sans-serif;
+  font-weight:600;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+  padding:22px 44px;min-height:56px;width:100%;cursor:pointer;
+  position:relative;overflow:hidden;
+  transition:transform .18s ease,box-shadow .2s ease,color .35s ease;
+  box-shadow:0 8px 28px rgba(184,91,53,.3);
+}
+.btn span{position:relative;z-index:1}
+.btn::before{content:"";position:absolute;inset:0;background:var(--terra);clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.7,0,.2,1)}
+.btn:hover::before{clip-path:inset(0 0 0 0)}
+.btn:active{transform:scale(.99)}
+/* ---------- SCREENS ---------- */
+.screen{display:none;flex:1;flex-direction:column;animation:fade .5s ease}
+.screen.active{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+/* ---------- COVER (captura) ---------- */
+#cover{background:var(--dark);color:var(--paper);padding:44px 30px 48px;justify-content:center}
+.mark{font-family:'Fraunces',serif;font-style:italic;font-size:1.15rem;letter-spacing:.5px;color:rgba(247,246,242,.5);margin-bottom:auto;padding-top:8px}
+.cover-in{margin:auto 0}
+.cover-eyebrow{color:var(--taupe);display:block;margin-bottom:26px}
+.cover-title{font-weight:300;font-size:clamp(3rem,12vw,4.4rem);line-height:.98;letter-spacing:-.03em;color:var(--paper);margin-bottom:24px}
+.cover-title em{font-style:italic;font-weight:400;color:var(--accent2)}
+.cover-sub{font-size:1.12rem;font-weight:300;line-height:1.55;color:#C9C7C2;max-width:44ch;margin-bottom:38px}
+.form-line{margin-bottom:12px}
+.inp{
+  width:100%;background:rgba(247,246,242,.06);border:1px solid var(--hair-light);
+  font-family:'Hanken Grotesk',sans-serif;font-size:1rem;color:var(--paper);
+  padding:17px 18px;
+}
+.inp::placeholder{color:rgba(247,246,242,.45)}
+.inp:focus{outline:none;border-color:var(--accent2);background:rgba(247,246,242,.09)}
+.hint{color:var(--accent2);font-size:.8rem;margin:2px 0 10px;display:none}
+#cover .btn{margin-top:8px}
+.consent{font-size:.72rem;line-height:1.5;color:rgba(247,246,242,.4);margin-top:18px}
+.cover-note{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(247,246,242,.35);margin-top:22px}
+/* ---------- QUIZ ---------- */
+.topbar{display:flex;align-items:center;gap:16px;padding:22px 26px 4px}
+.back{width:36px;height:36px;flex-shrink:0;border:none;background:transparent;color:var(--gray-l);font-family:'Fraunces',serif;font-size:1.7rem;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center}
+.back:active{color:var(--ink)}
+.track{flex:1;height:2px;background:var(--sand);overflow:hidden}
+.track-fill{height:100%;width:0;background:var(--accent2);transition:width .45s cubic-bezier(.4,0,.2,1)}
+.count{font-size:.7rem;letter-spacing:.15em;color:var(--gray-l);flex-shrink:0;min-width:52px;text-align:right}
+.q-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 30px 44px}
+.q-kicker{margin-bottom:22px}
+.q-kicker .folio{font-size:1rem}
+.q-text{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(1.7rem,6vw,2.3rem);line-height:1.16;letter-spacing:-.01em;color:var(--ink);margin-bottom:36px}
+.opts{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--hair)}
+.opt{
+  width:100%;text-align:left;background:transparent;
+  border:none;border-bottom:1px solid var(--hair);
+  font-family:'Hanken Grotesk',sans-serif;font-size:1.08rem;font-weight:400;color:var(--gray);
+  padding:19px 8px 19px 4px;cursor:pointer;
+  display:flex;align-items:center;gap:16px;
+  transition:padding .2s ease,color .2s ease,background .2s ease;
+}
+.opt .dot{width:9px;height:9px;border:1px solid var(--gray-l);border-radius:50%;flex-shrink:0;transition:all .2s ease}
+.opt:active{background:var(--sand)}
+.opt.sel{color:var(--ink);padding-left:14px;font-weight:500}
+.opt.sel .dot{background:var(--accent2);border-color:var(--accent2)}
+@media(hover:hover){.opt:hover{padding-left:14px;color:var(--ink)}}
+/* ---------- RESULT ---------- */
+#result{background:var(--paper);padding-bottom:60px}
+.r-mark{font-family:'Fraunces',serif;font-style:italic;font-size:1.1rem;color:var(--taupe);text-align:center;padding:26px 0 30px}
+.r-in{padding:0 30px}
+.r-eyebrow{color:var(--accent2);letter-spacing:.25em;font-weight:600;font-size:.72rem;text-transform:uppercase;margin-bottom:16px;animation:fadeUp .6s ease both}
+.medida{margin-bottom:40px;animation:fadeUp .6s ease .05s both}
+.medida-track{height:4px;background:var(--sand);overflow:hidden}
+.medida-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--terra));transition:width 1s cubic-bezier(.4,0,.2,1) .2s}
+.medida-cap{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:.68rem;letter-spacing:.06em;color:var(--gray-l);text-transform:uppercase}
+.medida-cap .num{font-family:'Fraunces',serif;font-style:italic;font-size:.95rem;text-transform:none;letter-spacing:0;color:var(--taupe)}
+.layer1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(1.4rem,4.6vw,1.7rem);line-height:1.38;color:var(--ink);margin-bottom:46px;animation:fadeUp .6s ease .1s both}
+.layer1 .lead{font-style:italic;color:var(--terra)}
+.layer2{background:var(--dark);color:var(--paper);padding:38px 30px;margin-bottom:42px;animation:fadeUp .6s ease .18s both}
+.layer2 .eyebrow{color:var(--accent2);display:block;margin-bottom:18px}
+.layer2-title{font-family:'Fraunces',serif;font-weight:300;font-size:1.9rem;color:var(--paper);margin-bottom:20px;line-height:1.1}
+.layer2-body{font-size:1.05rem;font-weight:300;line-height:1.68;color:#B6B4AF}
+.passo{margin-top:24px;padding-top:22px;border-top:1px solid var(--hair-light);font-size:1.02rem;line-height:1.55;color:var(--paper)}
+.passo .lbl{font-family:'Fraunces',serif;font-style:italic;color:var(--accent2);font-size:1.15rem}
+.layer3{font-size:1.05rem;line-height:1.7;color:var(--gray);margin-bottom:32px;animation:fadeUp .6s ease .26s both}
+.layer3 em{font-family:'Fraunces',serif;font-style:italic;color:var(--ink);font-size:1.15rem}
+.wa-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:11px;
+  width:100%;background:var(--accent2);color:var(--paper);border:1px solid var(--accent2);
+  text-decoration:none;font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:22px 40px;min-height:58px;position:relative;overflow:hidden;
+  box-shadow:0 8px 28px rgba(184,91,53,.3);transition:transform .18s ease;
+  animation:fadeUp .6s ease .32s both;
+}
+.wa-btn:active{transform:scale(.99)}
+.wa-btn svg{width:20px;height:20px;fill:var(--paper);flex-shrink:0}
+.r-foot{text-align:center;font-size:.72rem;letter-spacing:.06em;color:var(--gray-l);margin-top:20px;animation:fadeUp .6s ease .4s both}
+.r-foot em{font-family:'Fraunces',serif;font-style:italic;color:var(--taupe)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <!-- ============ COVER + CAPTURA ============ -->
+  <section id="cover" class="screen active">
+    <div class="mark">inteira</div>
+    <div class="cover-in">
+      <span class="eyebrow cover-eyebrow">Mapa · Método Inteira</span>
+      <h1 class="cover-title">Onde Você<br><em>Travou</em></h1>
+      <p class="cover-sub">Um espelho rápido de onde os padrões estão te travando, e de onde isso vem. São 12 frases, e não existe certo nem errado. Antes de começar, me diz onde te mando o seu mapa.</p>
+      <div class="form-line"><input class="inp" type="text" id="nome" placeholder="Seu nome" autocomplete="name"></div>
+      <div class="form-line"><input class="inp" type="tel" id="zap" placeholder="Seu WhatsApp (com DDD)" autocomplete="tel" inputmode="tel"></div>
+      <div class="hint" id="hint">Preenche o nome e o WhatsApp pra seguir.</div>
+      <button class="btn" onclick="start()"><span>Começar</span></button>
+      <div class="consent">Ao continuar, você concorda em receber o seu mapa e uma mensagem da equipe da Thays no WhatsApp.</div>
+      <div class="cover-note">Leva uns dois minutos</div>
+    </div>
+  </section>
+  <!-- ============ QUIZ ============ -->
+  <section id="quiz" class="screen">
+    <div class="topbar">
+      <button class="back" onclick="prev()" id="backBtn">‹</button>
+      <div class="track"><div class="track-fill" id="fill"></div></div>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="q-wrap" id="qwrap"></div>
+  </section>
+  <!-- ============ RESULT ============ -->
+  <section id="result" class="screen">
+    <div class="r-mark">inteira</div>
+    <div class="r-in">
+      <div class="r-eyebrow" id="rEyebrow"></div>
+      <div class="medida">
+        <div class="medida-track"><div class="medida-fill" id="medidaFill"></div></div>
+        <div class="medida-cap"><span>Começando a aparecer</span><span class="num" id="medidaNum"></span><span>Gargalo</span></div>
+      </div>
+      <div class="layer1" id="layer1"></div>
+      <div class="layer2">
+        <span class="eyebrow">O seu ponto</span>
+        <div class="layer2-title" id="l2title"></div>
+        <div class="layer2-body" id="l2body"></div>
+        <div class="passo" id="l2passo"></div>
+      </div>
+      <div class="layer3">
+        Isso aqui é o mapa pequeno. Ele te mostra onde você travou e de onde isso vem. A versão a fundo, onde a gente reescreve o padrão por dentro, é um trabalho individual. Se você quiser dar esse próximo passo, o convite é uma conversa. <em>Sem compromisso e sem venda.</em> A gente olha junto pra onde você travou e por quê.
+      </div>
+      <a class="wa-btn" id="waBtn" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.1 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        Quero conversar
+      </a>
+      <div class="r-foot">O seu mapa também vai pro seu WhatsApp, <em>no nome que você deixou.</em></div>
+    </div>
+  </section>
+</div>
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DZF1L3RH80"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-DZF1L3RH80');
+</script>
+<script>
+/* ============================================================
+   JULIO: cole a URL do Web App do Google Apps Script aqui.
+   Vazio = MODO REVISÃO (não envia nada, só roda a experiência).
+   Com a URL + no ar no GitHub, os leads caem na planilha:
+   um registro na abertura (mesmo quem não termina) e o registro
+   completo no fim, com o mesmo leadId pra casar as duas linhas.
+   ============================================================ */
+const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwKH10qGfOUvvNzts3jsKBkliiItk9372FOP9jlOG9TH4irpeDwcCTluEKSRTfaasLx/exec";
+/* WhatsApp da conversa (funil Sistema Inteira). Se preferir a linha
+   direta da Thays da Ruptura, troca por 5567999208015. */
+const WHATSAPP = "5567935016168";
+const WA_MSG = "Oi, fiz o Onde Você Travou e queria conversar";
+const ITENS = {
+  1:{dim:"controle",t:"As decisões importantes param na minha mesa. Se eu não olhar, não anda direito."},
+  2:{dim:"controle",t:"Eu até delego, mas depois refaço, reviso ou fico de olho. Soltar de verdade eu não consigo."},
+  3:{dim:"hiper",t:"Quando eu paro pra descansar, bate uma ansiedade, uma sensação de que eu deveria estar fazendo alguma coisa."},
+  4:{dim:"hiper",t:"No fundo, acredito que boa parte do meu sucesso vem de eu nunca desligar de verdade."},
+  5:{dim:"hiper",t:"Se eu não estou cansada, sinto que não trabalhei o suficiente."},
+  6:{dim:"decisao",t:"Quando preciso decidir algo grande, junto mais informação, mais opinião, e adio, esperando ter certeza de que não vou errar."},
+  7:{dim:"decisao",t:"Um erro meu me persegue por dias. Eu levo pro pessoal, como se dissesse algo sobre quem eu sou."},
+  8:{dim:"cobrar",
+     tA:"Quando eu falo meu preço, já emendo um desconto ou uma facilidade antes mesmo da pessoa responder.",
+     tB:"Quando penso em ter um salário maior, ou em pedir o aumento que eu mereço, alguma coisa trava. Eu adio, amenizo, ou sinto que ainda não é hora."},
+  9:{dim:"cobrar",t:"Receber um elogio, uma ajuda ou um presente me deixa mais desconfortável do que dar."},
+  10:{dim:"permissao",t:"Quando algo muito bom acontece comigo, uma parte de mim fica esperando o troco, como se eu não pudesse ter demais."},
+  11:{dim:"permissao",t:"Imaginar um salto grande, ganhar bem mais do que ganho hoje, mexe com alguma coisa. Vem um desconforto que eu não sei explicar."},
+  12:{dim:"permissao",t:"Eu chego até um certo ponto de crescimento e trava. Não por falta de capacidade. Simplesmente trava, e eu chamo de falta de foco."}
+};
+const ESCALA=["Não me reconheço","Às vezes","Quase sempre","É exatamente assim"];
+const SEQ=[{type:"q",n:1},{type:"q",n:2},{type:"q",n:3},{type:"q",n:4},{type:"q",n:5},{type:"q",n:6},{type:"q",n:7},{type:"ctx"},{type:"q",n:8},{type:"q",n:9},{type:"q",n:10},{type:"q",n:11},{type:"q",n:12}];
+const NIVEIS={
+  baixo:{eyebrow:"Começando a aparecer",t:"Se você chegou até aqui, você é competente. Isso não está em jogo. Alguns padrões já começaram a operar em você, mas ainda não comandam. Enxergar cedo é o melhor lugar pra estar. Dá pra ajustar antes de virar gargalo."},
+  medio:{eyebrow:"No comando",t:"Você é competente, e ninguém questiona isso. Só que alguns padrões já estão decidindo por você antes de você decidir. E você credita isso a personalidade, a falta de foco, a fase. Não é nada disso. É padrão. E padrão se enxerga e se trabalha."},
+  alto:{eyebrow:"Gargalo do próprio crescimento",t:"Se você chegou até aqui, você é competente. Ninguém questiona isso. O que trava você não é o que falta. É o que sobra. Sobra responsabilidade que nunca foi sua, controle que você assumiu cedo demais, e uma régua de merecimento que alguém te entregou e você nunca escolheu. Isso tem explicação. Não é falha de caráter."}
+};
+const DIMS={
+  controle:{title:"Controle e delegar",body:"Tudo para na sua mesa e você chama isso de responsabilidade. Mas é controle. E ele tem raiz em algo que você aprendeu cedo: que o seu valor estava em carregar.",passo:"Delegar uma coisa e não revisar. Deixar o mundo não desabar sem você no comando."},
+  hiper:{title:"Descanso e hipervigilância",body:"Você acredita que o seu sucesso vem de nunca desligar. Por isso descansar dói, vem culpa, vem ansiedade. Só que hipervigilância não é virtude. É preço, e ele cobra no corpo e na sua capacidade de sentir o que você já conquistou.",passo:"Um descanso sem justificar pra ninguém, nem pra você mesma."},
+  decisao:{title:"Decidir sem garantia",body:"Você não trava por falta de dado. Trava porque errar, pra você, confirma um medo antigo de não ser suficiente. Aí você junta mais informação esperando uma certeza que não existe, e fica.",passo:"Tomar uma decisão pequena sem buscar mais uma opinião."},
+  cobrarA:{title:"Cobrar e receber",body:"Você desconta antes mesmo de cobrar. Lá no fundo tem uma régua dizendo que você não pode receber demais. Isso quase nunca nasceu na sua conta bancária. Nasceu antes.",passo:"Cobrar uma vez o valor cheio, sem emendar desconto, e reparar no que vem."},
+  cobrarB:{title:"Cobrar e receber",body:"Você adia pedir o que merece, ameniza, sente que ainda não é hora. Não é sobre o quanto você merece de verdade. É uma régua antiga dizendo que receber demais é perigoso.",passo:"Dizer em voz alta, só pra você, o número que você merece ganhar, sem amenizar, e reparar no que essa frase mexe."},
+  permissao:{title:"Permissão e expansão",body:"Você chega a um certo ponto e trava. Você chama de falta de foco. Mas o que trava ali é permissão. Existe uma regra silenciosa de não passar de quem veio antes de você, de não prosperar mais do que prosperaram.",passo:"Escrever a frase “eu tenho permissão de prosperar mais do que prosperaram antes de mim” e reparar no que ela mexe."}
+};
+let idx=0;
+const respostas={};
+let contexto=null;
+let lead={nome:"",whatsapp:"",id:""};
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+/* ---------- captura na abertura ---------- */
+function start(){
+  const nome=document.getElementById('nome').value.trim();
+  const zap=document.getElementById('zap').value.trim();
+  if(!nome || zap.replace(/\D/g,'').length<10){document.getElementById('hint').style.display='block';return;}
+  document.getElementById('hint').style.display='none';
+  lead={nome:nome,whatsapp:zap,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
+  // fira o lead já na abertura (captura mesmo quem não terminar)
+  enviar({leadId:lead.id,nome:lead.nome,whatsapp:lead.whatsapp,evento:"iniciou",data:new Date().toISOString()});
+  if(window.fbq)fbq('track','Lead',{content_name:'Onde Você Travou'});
+  gtag('event','generate_lead',{origem:'onde_voce_travou'});
+  idx=0;render();show('quiz');
+}
+function answeredCount(){return [1,2,3,4,5,6,7,8,9,10,11,12].filter(n=>respostas[n]!==undefined).length;}
+function render(){
+  const step=SEQ[idx];const wrap=document.getElementById('qwrap');
+  document.getElementById('backBtn').style.visibility=idx===0?'hidden':'visible';
+  document.getElementById('fill').style.width=(answeredCount()/12*100)+'%';
+  document.getElementById('count').textContent=answeredCount()+" / 12";
+  if(step.type==="ctx"){
+    wrap.innerHTML=
+      '<div class="q-kicker"><span class="folio">Antes de seguir</span></div>'+
+      '<div class="q-text">O que mais se aproxima de você hoje?</div>'+
+      '<div class="opts">'+
+        '<button class="opt'+(contexto==="A"?" sel":"")+'" onclick="setCtx(\'A\')"><span class="dot"></span>Tenho meu próprio negócio</button>'+
+        '<button class="opt'+(contexto==="B"?" sel":"")+'" onclick="setCtx(\'B\')"><span class="dot"></span>Lidero ou trabalho numa empresa</button>'+
+      '</div>';
+    return;
+  }
+  const n=step.n;const item=ITENS[n];
+  let texto=item.t;if(n===8)texto=(contexto==="B")?item.tB:item.tA;
+  const cur=respostas[n];
+  const pos=SEQ.slice(0,idx+1).filter(s=>s.type==="q").length;
+  let opts='';
+  ESCALA.forEach((label,val)=>{opts+='<button class="opt'+(cur===val?" sel":"")+'" onclick="answer('+n+','+val+')"><span class="dot"></span>'+label+'</button>';});
+  wrap.innerHTML=
+    '<div class="q-kicker"><span class="folio">Frase '+pos+' de 12</span></div>'+
+    '<div class="q-text">'+texto+'</div>'+
+    '<div class="opts">'+opts+'</div>';
+}
+function setCtx(v){contexto=v;render();setTimeout(next,420);}
+function answer(n,val){respostas[n]=val;render();setTimeout(next,420);}
+function next(){if(idx<SEQ.length-1){idx++;render();}else finish();}
+function prev(){if(idx>0){idx--;render();}}
+function nivelKey(t){if(t<=12)return"baixo";if(t<=24)return"medio";return"alto";}
+function dominante(){
+  const m={controle:(respostas[1]+respostas[2])/2,hiper:(respostas[3]+respostas[4]+respostas[5])/3,decisao:(respostas[6]+respostas[7])/2,cobrar:(respostas[8]+respostas[9])/2,permissao:(respostas[10]+respostas[11]+respostas[12])/3};
+  const ordem=["permissao","hiper","cobrar","controle","decisao"];
+  let best=ordem[0];ordem.forEach(k=>{if(m[k]>m[best])best=k;});
+  return best;
+}
+function wrapLead(txt){const i=txt.indexOf(". ");if(i<0)return txt;return '<span class="lead">'+txt.slice(0,i+1)+'</span> '+txt.slice(i+2);}
+function finish(){
+  const total=[1,2,3,4,5,6,7,8,9,10,11,12].reduce((s,n)=>s+(respostas[n]||0),0);
+  const nk=nivelKey(total);const dom=dominante();
+  document.getElementById('rEyebrow').textContent=NIVEIS[nk].eyebrow;
+  document.getElementById('layer1').innerHTML=wrapLead(NIVEIS[nk].t);
+  document.getElementById('medidaNum').textContent=total+" de 36";
+  setTimeout(()=>{document.getElementById('medidaFill').style.width=(total/36*100)+'%';},60);
+  let dk=dom;if(dom==="cobrar")dk=(contexto==="B")?"cobrarB":"cobrarA";
+  const d=DIMS[dk];
+  document.getElementById('l2title').textContent=d.title;
+  document.getElementById('l2body').textContent=d.body;
+  document.getElementById('l2passo').innerHTML='<span class="lbl">Primeiro passo dessa semana:</span> '+d.passo;
+  document.getElementById('waBtn').href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(WA_MSG);
+  // registro completo, casando pelo leadId
+  enviar({leadId:lead.id,nome:lead.nome,whatsapp:lead.whatsapp,evento:"completou",total:total,nivel:NIVEIS[nk].eyebrow,dominante:dom,contexto:contexto,r1:respostas[1],r2:respostas[2],r3:respostas[3],r4:respostas[4],r5:respostas[5],r6:respostas[6],r7:respostas[7],r8:respostas[8],r9:respostas[9],r10:respostas[10],r11:respostas[11],r12:respostas[12],data:new Date().toISOString()});
+  if(window.fbq)fbq('trackCustom','QuizCompleto',{dominante:dom,total:total});
+  gtag('event','quiz_completo',{dominante:dom,total:total});
+  show('result');
+}
+function enviar(payload){
+  if(!WEBHOOK_URL)return; // modo revisão
+  try{
+    const body=new URLSearchParams(payload).toString();
+    fetch(WEBHOOK_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body}).catch(()=>{});
+  }catch(e){}
+}
+</script>
+</body>
+</html>
